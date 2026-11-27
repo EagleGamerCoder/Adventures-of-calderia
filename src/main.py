@@ -1,13 +1,81 @@
-import pygame
+"""Main running file.
 
-from core.config import construct_config
-from engines.window import Window
+Last updated: v0.0.2a
 
-configuration = construct_config()
+Functions:
+    main() -> None 
 
-if configuration == None:
-    raise ValueError("An error occured.")
+~~~~~~~~~~
+Copyright 2026 EagleGamerCoder
 
-pygame.init()
+Permission is hereby granted, free of charge, to any person obtaining a copy of this 
+software and associated documentation files (the “Software”), to deal in the 
+Software without restriction, including without limitation the rights to use, copy, 
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, 
+and to permit persons to whom the Software is furnished to do so, subject to the 
+following conditions:
 
-window = Window(configuration.window)
+The above copyright notice and this permission notice shall be included in all copies 
+or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, 
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A 
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT 
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF 
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE 
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~~~~~~~~
+
+"""
+
+import logging
+from pathlib import Path
+
+from core.config import construct_config, GameConfig
+from core.game_manager import GameManager
+from utils.logger import setup_logger
+
+# - PurePath
+# Finds the path for the current file 
+FILE_PATH = Path(__name__)
+# Finds the path to the root of the project by 
+# 3 parents and resolving any symlinks
+ROOT_PATH = FILE_PATH.parent.resolve()
+
+
+def main() -> None:
+    """Main execution entry point."""
+
+    # Setup logging with the root path
+    setup_logger(ROOT_PATH / "logs")
+
+    # Set a variable for the game manager to be used on initialisation 
+    # and shutdown.
+    game_manager: GameManager | None = None
+
+    try:
+        # Construct config
+        configuration = construct_config()
+        if configuration == None:
+            logging.fatal(f"Game configuration is None.")
+            return
+    
+        # Initialise GameManger
+        game_manager = GameManager(configuration)
+        game_manager.initialise()
+
+        # Run the game
+        game_manager.run()
+
+    except Exception:
+        logging.warning(f"An error occured.")
+        return
+    
+    finally:
+        # Shutdown game after user shutdown or error
+        if game_manager is not None:
+            game_manager.shutdown()
+    
+
+if __name__ == '__main__':
+    main()

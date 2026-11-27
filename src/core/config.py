@@ -1,6 +1,17 @@
 """This script manages the game's configuration aspects via the base config and dataclasses.
 
-Last updated: v0.0.1a
+Last updated: v0.0.2a
+
+Functions:
+    (Local)
+    _read_json(Path) -> dict
+    (Global)
+    construct_config(Path?) -> 'GameConfig' | None
+
+Classes:
+    (Global)
+    WindowConfig() -> dataclass 
+    GameConfig() -> dataclass
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -23,19 +34,7 @@ CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFT
 OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~~~
 
-Functions:
-    (Local)
-    _read_json(Path) -> dict
-    (Global)
-    construct_config(Path?) -> 'GameConfig' | None
-
-Classes:
-    (Global)
-    WindowConfig() -> dataclass 
-    GameConfig() -> dataclass
-
 """
-
 
 from __future__ import annotations
 
