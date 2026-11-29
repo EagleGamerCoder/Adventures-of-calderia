@@ -1,6 +1,6 @@
 """Setups global logging for the application.
 
-Last updated: v0.0.2a
+Last updated: v0.0.3a
 
 Functions:  
     setup_logger(Path) -> None
@@ -34,9 +34,6 @@ import logging
 from pathlib import Path
 
 
-LOG_FILE_NAME = 'adventures_of_calderia.log'
-
-
 def setup_logger(log_directory: Path) -> None:
     """Setups up the logging system via the logging dependancy.
     
@@ -52,35 +49,42 @@ def setup_logger(log_directory: Path) -> None:
 
     # Directories for logging
     log_directory.mkdir(parents = True, exist_ok = True)
-    log_file = log_directory / LOG_FILE_NAME
+    log_file_path = log_directory / 'adventures_of_calderia.log'
     
-    # DEBUG in .log | INFO in console
-
     # Setup logger via a certain format 
     # (https://docs.python.org/3/howto/logging-cookbook.html#logging-cookbook)
-    logging.basicConfig(
-        level=logging.DEBUG,
-        format='%(asctime)s | %(levelname)-8s | %(name)-12s | %(message)s',
-        datefmt='%d/%m/%Y %H:%M:%S',
-        filename=log_file,
-        filemode='w'
-    )
+    # TIME | LEVEL | NAME | MSG
+    logging_format = '%(asctime)s | %(levelname)-8s | %(name)-12s | %(message)s' 
+    # DAY/MONTH/YEAR HOUR:MINUTE:SECOND 
+    date_format = '%d/%m/%Y %H:%M:%S'
 
-    # Define local handler to only send INFO to the console
-    console = logging.StreamHandler()
-    console.setLevel(logging.INFO)
-    # Console formatter
-    formatter = logging.Formatter('%(asctime)s | %(levelname)-8s | %(name)-12s | %(message)s')
-    console.setFormatter(formatter)
+    # Reusable formatter for all logs
+    formatter = logging.Formatter(fmt=logging_format, datefmt=date_format)
 
-    # Get the root Logger
-    root_logger = logging.getLogger() 
+    # - Console Handling
+    # Console handler to send logs to the console (or terminal)
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+    # Send INFO+ to the console
+    console_handler.setLevel(logging.INFO)
+
+    # - File Handling
+    # File handler to send logs to the given file
+    file_handler = logging.FileHandler(filename=log_file_path, encoding="utf-8")
+    file_handler.setFormatter(formatter)
+    # Send DEBUG+ to the file
+    file_handler.setLevel(logging.DEBUG)
+
+    # Get the Root Logger
+    root_logger = logging.getLogger()
+    root_logger.setLevel(logging.DEBUG) 
 
     # Prevent duplicate handlers when logging is reconfigured
     if root_logger.handlers:
         root_logger.handlers.clear()
 
-    # Add the handler to the root Logger
-    root_logger.addHandler(console)
+    # Add the handlers to the root Logger
+    root_logger.addHandler(console_handler)
+    root_logger.addHandler(file_handler)
 
-    logging.info(f"Logger initialised.")
+    logging.info(f"Logger initialised.") 

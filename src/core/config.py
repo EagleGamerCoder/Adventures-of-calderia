@@ -1,6 +1,6 @@
 """This script manages the game's configuration aspects via the base config and dataclasses.
 
-Last updated: v0.0.2a
+Last updated: v0.0.3a
 
 Functions:
     (Local)
@@ -44,10 +44,10 @@ import json
 
 # - PurePath
 # Finds the path for the current file 
-FILE_PATH = Path(__name__)
+FILE_PATH = Path(__file__)
 # Finds the path to the root of the project by 
 # 3 parents and resolving any symlinks
-ROOT_PATH = FILE_PATH.parent.parent.parent.resolve()
+ROOT_PATH = FILE_PATH.resolve().parent.parent.parent.resolve()
 # Find the path of the base config file via operators
 BASE_CONFIG_FILE_PATH = ROOT_PATH / 'config' / 'base_config.json'
 
@@ -70,6 +70,9 @@ class GameConfig:
     # Window 
     window: WindowConfig
 
+    # FPS
+    target_fps: int
+
 
 def _read_json(file_path: Path) -> dict | None:
     """Reads a json file under a path and returns the data as a dictionary."""
@@ -77,7 +80,7 @@ def _read_json(file_path: Path) -> dict | None:
         return json.load(f) or None
 
 
-def construct_config(base_config_file_path: Path = BASE_CONFIG_FILE_PATH) -> GameConfig | None:
+def construct_config(base_config_file_path: Path = BASE_CONFIG_FILE_PATH) -> GameConfig:
     """Constructs a game configuration object based upon the file path given."""
 
     if not (base_config_file_path.exists()):
@@ -85,7 +88,7 @@ def construct_config(base_config_file_path: Path = BASE_CONFIG_FILE_PATH) -> Gam
 
     # Attempts to gather data from the file path
     data = _read_json(base_config_file_path)
-    if data == None or data == {}:
+    if data is None or data == {}:
         raise ValueError(f"No data found at path: {base_config_file_path}.")
 
     # Returns a formatted data class of the configuration
@@ -95,5 +98,6 @@ def construct_config(base_config_file_path: Path = BASE_CONFIG_FILE_PATH) -> Gam
             height = data['window']['height'],
             fullscreen = data['window']['fullscreen'],
             scaled = data['window']['scaled']
-        )
+        ),
+        target_fps=data['game']['target_fps']
     )

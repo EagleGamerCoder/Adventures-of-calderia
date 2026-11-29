@@ -1,4 +1,7 @@
 {
+    "game": {
+        "target_fps": 60
+    },
     "window": {
         "width": 240,
         "height": 180,

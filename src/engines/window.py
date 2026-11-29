@@ -1,11 +1,12 @@
 """This script manages the pygame window as an OOP object.
 
-Last updated: v0.0.2a
+Last updated: v0.0.3a
 
 Classes:
     (Global)
     Window('WindowConfig') -> None 
-        initialise() -> pygame.Surface
+        (Local)
+        _initialise() -> pygame.Surface
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -49,23 +50,23 @@ class Window:
         self.fullscreen = window_config.fullscreen
         self.scaled = window_config.scaled
 
-        self.window = self.initialise()
+        self.window = self._initialise()
 
 
-    def initialise(self) -> pygame.Surface:
+    def _initialise(self) -> pygame.Surface:
         """Creates the primary window surface."""
         # Formats the size into a point of screen coordinates
-        _size = (self.height, self.width)
+        _size = (self.width, self.height)
 
         # Adds the flag components of the window via the '|' operator
         _flags = 0
         # Fullscreen or not
         if self.fullscreen == True:
-            _flags = _flags | pygame.FULLSCREEN
+            _flags |= pygame.FULLSCREEN
         # Scales up smaller windows to fit the graphics of a higher 
         # resolution screen to make it have sharper graphics.
         if self.scaled == True:
-            _flags = _flags | pygame.SCALED
+            _flags |= pygame.SCALED
 
         # Create the surface
         surface = pygame.display.set_mode(

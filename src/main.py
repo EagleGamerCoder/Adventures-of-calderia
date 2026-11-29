@@ -1,6 +1,6 @@
 """Main running file.
 
-Last updated: v0.0.2a
+Last updated: v0.0.3a
 
 Functions:
     main() -> None 
@@ -28,6 +28,8 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 """
 
+from __future__ import annotations
+
 import logging
 from pathlib import Path
 
@@ -37,10 +39,10 @@ from utils.logger import setup_logger
 
 # - PurePath
 # Finds the path for the current file 
-FILE_PATH = Path(__name__)
+FILE_PATH = Path(__file__)
 # Finds the path to the root of the project by 
-# 3 parents and resolving any symlinks
-ROOT_PATH = FILE_PATH.parent.resolve()
+# 2 parents and resolving any symlinks
+ROOT_PATH = FILE_PATH.parent.parent.resolve()
 
 
 def main() -> None:
@@ -57,7 +59,7 @@ def main() -> None:
         # Construct config
         configuration = construct_config()
         if configuration == None:
-            logging.fatal(f"Game configuration is None.")
+            logging.critical(f"Game configuration is None.")
             return
     
         # Initialise GameManger
@@ -68,7 +70,7 @@ def main() -> None:
         game_manager.run()
 
     except Exception:
-        logging.warning(f"An error occured.")
+        logging.exception(f"An error occured.")
         return
     
     finally:
