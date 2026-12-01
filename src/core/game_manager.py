@@ -1,12 +1,15 @@
 """This script manages the game and all of its components.
 
-Last updated: v0.0.3a
+Last updated: v0.0.4a
 
 Classes:
     (Global)
     GameManager('GameConfig') -> None
         initialise() -> None
         run() -> None
+        handle_events() -> None
+        update(float) -> None
+        render() -> None
         shutdown() -> None
 
 ~~~~~~~~~~
@@ -41,6 +44,7 @@ from core.config import GameConfig
 from engines.window import Window
 from managers.state_manager import StateManager
 from managers.rendering_manager import RenderingManager
+from managers.input_manager import InputManager
 
 from states.test_state import TestState
 
@@ -56,6 +60,7 @@ class GameManager:
         self.window: Window | None = None
         self.state_manager: StateManager | None = None
         self.rendering_manager: RenderingManager | None = None
+        self.input_manager: InputManager | None = None
 
         self.clock: pygame.time.Clock | None = None
 
@@ -72,17 +77,21 @@ class GameManager:
         # Initialise the game window
         self.window = Window(self.game_config.window)
 
-        # Initialise the StateManager
+        # Initialise the State Manager
         self.state_manager = StateManager()
 
-        self.state_manager.set_state(TestState())
+        # Initialse the Input Manager
+        self.input_manager = InputManager()
 
-        # Initialise the Rendering manager
+        # Initialise the Rendering Manager
         self.rendering_manager = RenderingManager(self.state_manager, self.window)
 
         # Initialise the game clock to measure elapsed time between frames
         # and limits the maximum frame rate to the configured target
         self.clock = pygame.time.Clock()
+
+        # TEST STATE
+        self.state_manager.set_state(TestState(self.input_manager))
 
         # Report initialisation
         self.initialised = True
@@ -122,6 +131,10 @@ class GameManager:
             # - Render state
             self.render()
 
+            # End frame & clear inputs
+            if self.input_manager is not None:
+                self.input_manager.end_frame()
+
 
     def handle_events(self) -> None:
         """Handle game events."""
@@ -129,11 +142,17 @@ class GameManager:
         # Check for event if user has pushed any event in queue
         for event in pygame.event.get():
 
-            # If event is of type quit then set running bool to false
+            # Ignore inputs if the InputManager is not set
+            if self.input_manager is not None:
+
+                # Process inputs
+                self.input_manager.process_event(event)
+
+            # Shutdown game
             if event.type == pygame.QUIT:
                 self.running = False
-
-
+                
+        
     def update(self, delta_time: float) -> None:
         """Forward update calls to the active state."""
 
