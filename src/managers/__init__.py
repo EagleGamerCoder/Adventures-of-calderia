@@ -1,6 +1,6 @@
-"""Application (Game) managers package.
+"""Application managers package.
 
-Last updated: v0.0.3a
+Last updated: v0.0.5a
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -26,7 +26,12 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 """
 
 from managers.state_manager import StateManager
+from managers.rendering_manager import RenderingManager
+from managers.input_manager import InputManager
+
 
 __all__ = [
-    "StateManager"
+    "StateManager",
+    "RenderingManager",
+    "InputManager"
 ]

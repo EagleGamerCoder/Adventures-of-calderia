@@ -1,6 +1,6 @@
 """This script stores the base state.
 
-Last updated: v0.0.4a
+Last updated: v0.0.5a
 
 Classes:
     (Global)
@@ -30,18 +30,22 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 """
 
 from __future__ import annotations
+from typing import TYPE_CHECKING
 
 import pygame
 
 from managers.input_manager import InputManager
+if TYPE_CHECKING:
+    from managers.state_manager import StateManager    
 
 
 class BaseState:
     """The base state for other state classes to inherit from."""
 
-    def __init__(self, input_manager: InputManager) -> None:
+    def __init__(self, input_manager: InputManager, state_manager: StateManager) -> None:
         """Base attributes for the states."""
         self.input_manager = input_manager
+        self.state_manager = state_manager
 
     def enter(self) -> None:
         """Runs when the state becomes active."""

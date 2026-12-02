@@ -1,6 +1,6 @@
 """This script manages the game and all of its components.
 
-Last updated: v0.0.4a
+Last updated: v0.0.5a
 
 Classes:
     (Global)
@@ -77,11 +77,11 @@ class GameManager:
         # Initialise the game window
         self.window = Window(self.game_config.window)
 
-        # Initialise the State Manager
-        self.state_manager = StateManager()
-
         # Initialse the Input Manager
         self.input_manager = InputManager()
+
+        # Initialise the State Manager
+        self.state_manager = StateManager(self.input_manager)
 
         # Initialise the Rendering Manager
         self.rendering_manager = RenderingManager(self.state_manager, self.window)
@@ -91,7 +91,7 @@ class GameManager:
         self.clock = pygame.time.Clock()
 
         # TEST STATE
-        self.state_manager.set_state(TestState(self.input_manager))
+        self.state_manager.set_state(TestState(self.input_manager, self.state_manager))
 
         # Report initialisation
         self.initialised = True

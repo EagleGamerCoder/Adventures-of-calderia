@@ -1,6 +1,6 @@
 """Main source code package.
 
-Last updated: v0.0.2a
+Last updated: v0.0.5a
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -28,8 +28,10 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 __title__ = 'adventures-of-calderia'
 __author__ = 'EagleGamer Coder'
 __license__ = 'MIT'
-__version__ = '0.0.2a'
+__version__ = '0.0.5a'
 
 from core import *
 from engines import * 
 from utils import *
+from managers import *
+from states import *

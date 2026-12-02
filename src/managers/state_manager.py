@@ -1,13 +1,15 @@
 """Controls the states and stores the active state.
 
-Last updated: v0.0.3a
+Last updated: v0.0.5a
 
 Classes:
     (Global)
-    StateManager() -> None
+    StateManager(InputManager) -> None
         set_state(BaseState) -> None
         update(float) -> None
         render(pygame.Surface) -> None
+        request_state(StateID) -> None
+        process_transition() -> None
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -35,15 +37,31 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 from __future__ import annotations
 
 import pygame
+import logging
 
 from states.base_state import BaseState
+from states.state_id import StateID
+from managers.input_manager import InputManager
+
+from states.test_state import TestState
+from states.test_two_state import TestTwoState
+
+logger = logging.getLogger(__name__)
 
 
 class StateManager:
     """Central coordinator for all states."""
 
-    def __init__(self) -> None:
+    def __init__(self, input_manager: InputManager) -> None:
+        self.input_manager = input_manager
+
         self.current_state: BaseState | None = None
+        self.pending_state: StateID | None = None
+
+        self.state_registry: dict[StateID, type[BaseState]] = {
+            StateID.TEST: TestState,
+            StateID.TEST_TWO: TestTwoState,
+        }
 
 
     def set_state(self, state: BaseState) -> None:
@@ -78,6 +96,9 @@ class StateManager:
         # Forward update call
         self.current_state.update(delta_time=delta_time)
 
+        # Attempt to switch states if a request is present
+        self.process_transition()
+
 
     def render(self, surface: pygame.Surface) -> None:
         """Renders (draws) the active state."""
@@ -88,3 +109,34 @@ class StateManager:
 
         # Forward render call
         self.current_state.render(surface=surface)
+
+
+    def request_state(self, state_id: StateID) -> None:
+        """Receives requests from states to change the state."""
+
+        self.pending_state = state_id
+
+
+    def process_transition(self) -> None:
+        """Process a transition between 2 states."""
+
+        # No pending state means no transition
+        if self.pending_state is None:
+            return
+
+        # Check if the pending state exists in the registry
+        if self.pending_state not in self.state_registry:
+            logger.warning(f"State '{self.pending_state}' is not registered.")
+            self.pending_state = None
+            return
+
+        # Create the class for the corresponding state
+        corresponding_state = self.state_registry[self.pending_state]
+        new_state = corresponding_state(
+            self.input_manager,
+            self
+        )
+
+        # Set new state and clear the pending one
+        self.set_state(new_state)
+        self.pending_state = None
