@@ -26,7 +26,11 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 """
 
 from states.base_state import BaseState
+from states.state_id import StateID
+from states.main_menu_state import MainMenuState
 
 __all__ = [
     "BaseState",
+    "StateID",
+    "MainMenuState",
 ]

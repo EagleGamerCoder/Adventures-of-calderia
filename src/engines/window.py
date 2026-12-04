@@ -1,6 +1,6 @@
 """This script manages the pygame window as an OOP object.
 
-Last updated: v0.0.3a
+Last updated: v0.0.6a
 
 Classes:
     (Global)
@@ -49,6 +49,7 @@ class Window:
         # Flags
         self.fullscreen = window_config.fullscreen
         self.scaled = window_config.scaled
+        self.resizable = window_config.resizable
 
         self.window = self._initialise()
 
@@ -67,6 +68,9 @@ class Window:
         # resolution screen to make it have sharper graphics.
         if self.scaled == True:
             _flags |= pygame.SCALED
+        # Allows for window resizing for better UX
+        if self.resizable == True:
+            _flags |= pygame.RESIZABLE
 
         # Create the surface
         surface = pygame.display.set_mode(

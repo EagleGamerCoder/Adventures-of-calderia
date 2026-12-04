@@ -3,9 +3,10 @@
         "target_fps": 60
     },
     "window": {
-        "width": 240,
-        "height": 180,
-        "fullscreen": true,
-        "scaled": true
+        "width": 480,
+        "height": 360,
+        "fullscreen": false,
+        "scaled": false,
+        "resizable": true
     }
 }

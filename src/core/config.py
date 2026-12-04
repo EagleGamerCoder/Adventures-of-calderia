@@ -1,6 +1,6 @@
 """This script manages the game's configuration aspects via the base config and dataclasses.
 
-Last updated: v0.0.3a
+Last updated: v0.0.6a
 
 Functions:
     (Local)
@@ -61,6 +61,7 @@ class WindowConfig:
     height: int
     fullscreen: bool
     scaled: bool
+    resizable: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,7 +98,8 @@ def construct_config(base_config_file_path: Path = BASE_CONFIG_FILE_PATH) -> Gam
             width = data['window']['width'],
             height = data['window']['height'],
             fullscreen = data['window']['fullscreen'],
-            scaled = data['window']['scaled']
+            scaled = data['window']['scaled'],
+            resizable = data['window']['resizable'],
         ),
         target_fps=data['game']['target_fps']
     )

@@ -1,10 +1,12 @@
 """This script renders the current state.
 
-Last updated: v0.0.3a
+Last updated: v0.0.6a
 
 Classes:
     (Global)
     RenderingManager('StateManager') -> None
+        calculate_scaled_size() -> tuple[int, int]
+        calculate_scaled_position(tuple[int, int]) -> tuple[int, int]
         clear() -> None
         render() -> None
         present() -> None
@@ -48,23 +50,69 @@ class RenderingManager:
         self.state_manager = state_manager
         self.window = window
 
+        # Virtual game surface
+        self.game_surface = pygame.Surface((self.window.width, self.window.height))
+
+
+    def calculate_scaled_size(self) -> tuple[int, int]:
+        """Calculates surface dimensions when scaled."""
+
+        # Get the dimensions of the display surface
+        window_width, window_height = self.window.window.get_size()
+
+        # Get the dimensions of the game surface
+        game_width, game_height = self.game_surface.get_size()
+
+        # Find the scale factor 
+        scale_factor = min((window_width/game_width), (window_height/game_height))
+
+        # Return the final calculation of the dimensions as a tuple
+        return (int(game_width * scale_factor), int(game_height * scale_factor))
+
+
+    def calculate_scaled_position(self, scaled_size: tuple[int, int]) -> tuple[int, int]:
+        """Calculates the position to centre the scaled game surface."""
+
+        # Unpack the scaled dimensions
+        scaled_width, scaled_height = scaled_size
+
+        # Get the dimensions of the display surface
+        window_width, window_height = self.window.window.get_size()
+
+        # Calculate the offsets
+        offset_x, offset_y = ((window_width - scaled_width) / 2), ((window_height - scaled_height) / 2)
+
+        # Return the offsets
+        return int(offset_x), int(offset_y)
+
 
     def clear(self) -> None:
         """Clears the previous frame.""" 
 
-        # (20, 20, 20) to temporarily see against a fully black screen
-        self.window.window.fill((20, 20, 20))
+        # Clears the game surface
+        self.game_surface.fill((10, 10, 10))
+
+        # Clears the window surface
+        self.window.window.fill((0, 0, 0))
 
 
     def render(self) -> None:
         """Requests the active state to draw itself."""
 
         # Renders the state via the StateManager
-        self.state_manager.render(self.window.window)
+        self.state_manager.render(self.game_surface)
 
 
     def present(self) -> None:
         """Displays the completed game frame."""
+
+        # Transform the game surface to the correct scaled size and calculate the scaled position
+        scaled_size = self.calculate_scaled_size()
+        scaled_surface = pygame.transform.scale(self.game_surface, scaled_size)
+        scaled_position = self.calculate_scaled_position(scaled_size)
+
+        # Blit the window to make the correct dimension changes
+        self.window.window.blit(scaled_surface, scaled_position)
 
         # Displays the completed frame using pygame
         pygame.display.flip()

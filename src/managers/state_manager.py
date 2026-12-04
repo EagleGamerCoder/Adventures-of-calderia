@@ -1,6 +1,6 @@
 """Controls the states and stores the active state.
 
-Last updated: v0.0.5a
+Last updated: v0.0.6a
 
 Classes:
     (Global)
@@ -45,6 +45,8 @@ from managers.input_manager import InputManager
 
 from states.test_state import TestState
 from states.test_two_state import TestTwoState
+# States
+from states.main_menu_state import MainMenuState
 
 logger = logging.getLogger(__name__)
 
@@ -61,6 +63,7 @@ class StateManager:
         self.state_registry: dict[StateID, type[BaseState]] = {
             StateID.TEST: TestState,
             StateID.TEST_TWO: TestTwoState,
+            StateID.MAIN_MENU: MainMenuState,
         }
 
 
