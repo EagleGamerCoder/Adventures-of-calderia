@@ -1,0 +1,44 @@
+{
+    "layout": {
+        "preview_width": 0.6,
+        "menu_width": 0.4
+    },
+    "background": {
+        "gradient_enabled": true,
+        "gradient_width": 0.4,
+        "strip_width": 4,
+        "max_opacity": 220.0
+    },
+    "preview": {
+        "pan_duration": 8.0,
+        "camera_speed": 20.0,
+        "transition_duration": 1.0
+    },
+    "buttons": {
+        "width": 180,
+        "height": 32,
+        "spacing": 8,
+        "font_size": 16,
+        "items": [
+            "Play",
+            "Game Saves",
+            "Custom Controls",
+            "Changelog",
+            "Quit"
+        ],
+        "selected_colour": [238, 75, 43],
+        "base_colour": [255, 250, 250],
+        "disabled_colour": [100, 100, 100]
+    },
+    "title": {
+        "subtitle": "ADVENTURES OF",
+        "title": "CALDERIA",
+        "subtitle_font_size": 12,
+        "title_font_size": 28,
+        "subtitle_colour": [255, 250, 250],
+        "title_colour": [238, 75, 43],
+        "vertical_position": 0.2,
+        "line_spacing": 4,
+        "button_gap": 20
+    }
+}

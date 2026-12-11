@@ -1,6 +1,6 @@
 """Core module package.
 
-Last updated: v0.0.2a
+Last updated: v0.0.7a
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -26,15 +26,27 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 """
 
 from core.config import (
-    GameConfig,
     WindowConfig,
+    MenuLayoutConfig,
+    MenuBackgroundConfig,
+    MenuPreviewConfig,
+    MenuButtonConfig,
+    MenuTitleConfig,
+    MenuConfig,
+    GameConfig,
     construct_config
 )
 from core.game_manager import GameManager
 
 __all__ = [
-    "GameConfig",
     "WindowConfig",
+    "MenuLayoutConfig",
+    "MenuBackgroundConfig",
+    "MenuPreviewConfig",
+    "MenuButtonConfig",
+    "MenuTitleConfig",
+    "MenuConfig",
+    "GameConfig",
     "construct_config",
     "GameManager",
 ]

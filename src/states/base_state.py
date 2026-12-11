@@ -1,10 +1,15 @@
 """This script stores the base state.
 
-Last updated: v0.0.5a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
-    BaseState
+    BaseState(InputManager, StateManager) -> None
+        enter() -> None
+        exit() -> None
+        update(float) -> None
+        render(pygame.Surface) -> None
+        render_ui(pygame.Surface, float, tuple[int, int]) -> None
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -62,5 +67,13 @@ class BaseState:
     def render(self, surface: pygame.Surface) -> None:
         """Renders (draws) the state.
         
-        surface: Pygame surface to render onto, rather than independantly using 'Window'
+        surface: Pygame surface to render onto, rather than independantly using 'Window'.
+        """
+
+    def render_ui(self, surface: pygame.Surface, scale_factor: float, offset: tuple[int, int]) -> None:
+        """Renders UI Elements directly onto the display surface, without nearest-neighbour scaling.
+        
+        surface: Pygame surface to render onto, rather than independantly using 'Window'.
+        scale_factor: Factor used to enlarge the virtual game surface.
+        offset: Position where the scaled game surface begins.
         """

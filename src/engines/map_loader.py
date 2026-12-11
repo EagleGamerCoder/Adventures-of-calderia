@@ -1,6 +1,6 @@
 """This script loads .tmx files and creates organised classes from the data.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
@@ -85,20 +85,22 @@ class MapLoader:
         map_path = Path(file_path).resolve()
 
         # Reads the TMX file and creates a element tree
-        tree = ET.parse(file_path)
+        tree = ET.parse(map_path)
 
         # Gets the root element to access its properties
         root = tree.getroot()
 
         # Get the dimensions of the file
         width, height = root.get("width"), root.get("height")
+        tile_width, tile_height = root.get("tilewidth"), root.get("tileheight")
 
         # Fail gracefully if the dimensions do not exist
-        if width is None or height is None:
+        if width is None or height is None or tile_width is None or tile_height is None:
             raise ValueError(".TMX map is missing its dimensions.")
 
         # Convert to integers to fit the MapData format
         map_width, map_height = int(width), int(height)
+        tile_width, tile_height = int(tile_width), int(tile_height)
 
         # Set a dictionary to store the grids for different layers
         loaded_tile_grids: dict[MapLayer, list[list[int]]] = {}
@@ -233,4 +235,6 @@ class MapLoader:
             height = map_height,
             layers = loaded_tile_grids,
             tilesets = loaded_tile_sets,
+            tile_width = tile_width,
+            tile_height = tile_height
         )

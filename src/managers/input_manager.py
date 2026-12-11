@@ -1,10 +1,14 @@
 """This script manages user input.
 
-Last updated: v0.0.4a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
     InputManager() -> None
+        process_event(pygame.event.Event, tuple[int, int] | None = None) -> None
+        is_held(str) -> bool
+        was_pressed(str) -> bool
+        end_frame() -> None
         
 
 ~~~~~~~~~~
@@ -53,8 +57,12 @@ class InputManager:
         self.held: set[str] = set()
         self.pressed: set[str] = set()
 
+        # MB1 clicks
+        self.mouse_pressed: bool = False
+        self.mouse_position: tuple[int, int] = (0, 0)
 
-    def process_event(self, event: pygame.event.Event) -> None:
+
+    def process_event(self, event: pygame.event.Event, mouse_position: tuple[int, int] | None = None) -> None:
         """Processes an individual event."""
 
         # Check it is a key input event
@@ -78,6 +86,20 @@ class InputManager:
                     else:
                         self.held.discard(action)
 
+        # Check if it is a mouse press input event
+        elif event.type == pygame.MOUSEBUTTONDOWN and mouse_position is not None:
+
+            # Check MB1 Down
+            if event.button == 1:
+                self.mouse_pressed = True
+                self.mouse_position = mouse_position
+
+        # Check if it is a mouse motion input event
+        elif event.type == pygame.MOUSEMOTION and mouse_position is not None:
+
+            # Continually update the mouse position
+            self.mouse_position = mouse_position
+
 
 
     def is_held(self, action: str) -> bool:
@@ -96,3 +118,4 @@ class InputManager:
         """Clear temporary input information for the previous frame."""
 
         self.pressed.clear()
+        self.mouse_pressed = False

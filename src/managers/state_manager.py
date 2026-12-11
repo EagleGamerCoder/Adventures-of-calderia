@@ -1,6 +1,6 @@
 """Controls the states and stores the active state.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
@@ -8,6 +8,7 @@ Classes:
         set_state(BaseState) -> None
         update(float) -> None
         render(pygame.Surface) -> None
+        render_ui(pygame.Surface, float, tuple[int, int]) -> None
         request_state(StateID) -> None
         process_transition() -> None
 
@@ -110,8 +111,18 @@ class StateManager:
         if self.current_state is None:
             return
 
-        # Forward render call
+        # Forward the render call
         self.current_state.render(surface=surface)
+        
+    def render_ui(self, surface: pygame.Surface, scale_factor: float, offset: tuple[int, int]) -> None:
+        """Renders (draws) the active UI elements."""
+
+        # Avoid rendering a state that doesn't exist
+        if self.current_state is None:
+            return
+
+        # Forward the render call
+        self.current_state.render_ui(surface=surface, scale_factor=scale_factor, offset=offset)
 
 
     def request_state(self, state_id: StateID) -> None:

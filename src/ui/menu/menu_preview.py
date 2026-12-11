@@ -1,10 +1,10 @@
 """This script handles the animated screen for the main menu.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
-    MenuPreview() -> None
+    MenuPreview(MenuPreviewConfig) -> None
         load_location() -> None
         next_location() -> None
         update(float) -> None
@@ -36,21 +36,25 @@ from __future__ import annotations
 
 from ui.menu.preview_phase import PreviewPhase
 from ui.menu.preview_location import PreviewLocation
+from core.config import MenuPreviewConfig
 
 class MenuPreview:
     """Manages the animated main menu scenery."""
 
-    def __init__(self) -> None:
+    def __init__(self, config: MenuPreviewConfig) -> None:
+        self.config = config
+        
         # Used for animation timings
         self.elapsed_time: float = 0.0
 
         # Attributes of the camera
         self.camera_x: float = 0.0
-        self.pan_duration: float = 8.0
+        self.pan_duration: float = self.config.pan_duration
+        self.camera_speed: float = self.config.camera_speed
 
         # Attributes of the transition fade
         self.transition_opacity: float = 255.0
-        self.transition_duration: float = 2.0
+        self.transition_duration: float = self.config.transition_duration
 
         # Stores the current animation phase
         self.current_phase: PreviewPhase = PreviewPhase.FADE_IN
@@ -84,9 +88,6 @@ class MenuPreview:
         """Registers the available preview locations."""
 
         self.locations = [
-            PreviewLocation("Revine"),
-            PreviewLocation("Port"),
-            PreviewLocation("Cliff"),
             PreviewLocation("Forest", "assets/maps/test_clearing.tmx"),
         ] 
 
@@ -124,8 +125,7 @@ class MenuPreview:
         # Handle panning phase
         elif self.current_phase == PreviewPhase.PANNING:
             # Calculate the camera's horizontal (x) movement
-            # '20.0' is a temporary value - change in future to fit the screen & map
-            self.camera_x += 20.0 * delta_time
+            self.camera_x += self.camera_speed * delta_time
 
             # Switch to next phase
             if self.elapsed_time >= self.pan_duration:

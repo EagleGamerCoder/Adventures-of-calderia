@@ -1,6 +1,6 @@
 """This script stores data of loaded maps in a dataclass.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
@@ -43,6 +43,9 @@ class MapData:
 
     width: int
     height: int
+
+    tile_width: int
+    tile_height: int
     
     # 'field(default_factory=dict)' allows each instance to have its own dictionary
     layers: dict[MapLayer, list[list[int]]] = field(default_factory=dict)

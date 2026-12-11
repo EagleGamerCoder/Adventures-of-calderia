@@ -1,10 +1,11 @@
 """This script handles the dataclass to store tileset attributes.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
     Tileset() -> dataclass
+        get_tile(int) -> pygame.Surface
 
 ~~~~~~~~~~
 Copyright 2026 EagleGamerCoder
@@ -67,3 +68,25 @@ class Tileset:
 
         # Sets the image in the dataclass to the loaded image, bypassing 'frozen=True'
         object.__setattr__(self, "image", loaded_image)
+
+    def get_tile(self, tile_id: int) -> pygame.Surface:
+        """Finds a tile surface based upon the tile id provided."""
+
+        # The tile_id must fit in the range of values
+        if not (0 <= tile_id <= self.tile_count - 1):
+            raise ValueError(f"tile_id: {tile_id}, must be a valid number from 0 to tile_count-1.")
+
+        # Remainder of the id divided by the number of columns
+        column = tile_id % self.columns
+
+        # Division of the id divided by the number of columns
+        row = tile_id // self.columns
+
+        # Calculate pixel coords
+        x, y = column * self.tile_width, row * self.tile_height 
+
+        # Make the rect from these 
+        rect = pygame.Rect(x, y, self.tile_width, self.tile_height)
+
+        # Returns a new surface representing the selected portion of the original image
+        return self.image.subsurface(rect)

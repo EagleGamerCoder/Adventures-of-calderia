@@ -1,6 +1,6 @@
 """This script manages the game and all of its components.
 
-Last updated: v0.0.5a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
@@ -46,7 +46,7 @@ from managers.state_manager import StateManager
 from managers.rendering_manager import RenderingManager
 from managers.input_manager import InputManager
 
-from states.test_state import TestState
+from states.main_menu_state import MainMenuState
 
 local_logger = logging.getLogger(__name__)
 
@@ -90,8 +90,8 @@ class GameManager:
         # and limits the maximum frame rate to the configured target
         self.clock = pygame.time.Clock()
 
-        # TEST STATE
-        self.state_manager.set_state(TestState(self.input_manager, self.state_manager))
+        # Start with main menu state
+        self.state_manager.set_state(MainMenuState(self.input_manager, self.state_manager, self.game_config.menu))
 
         # Report initialisation
         self.initialised = True
@@ -142,11 +142,16 @@ class GameManager:
         # Check for event if user has pushed any event in queue
         for event in pygame.event.get():
 
-            # Ignore inputs if the InputManager is not set
-            if self.input_manager is not None:
+            # Ignore inputs if the InputManager or the RenderingManager are not set
+            if self.input_manager is not None and self.rendering_manager is not None:
 
                 # Process inputs
-                self.input_manager.process_event(event)
+                if event.type == pygame.MOUSEBUTTONDOWN or event.type == pygame.MOUSEMOTION:
+
+                   # Passes the calculated vitual position if the event is a mouse action
+                   self.input_manager.process_event(event, self.rendering_manager.calculate_virtual_position(event.pos))
+                else:
+                    self.input_manager.process_event(event)
 
             # Shutdown game
             if event.type == pygame.QUIT:

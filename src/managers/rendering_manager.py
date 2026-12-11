@@ -1,12 +1,13 @@
 """This script renders the current state.
 
-Last updated: v0.0.6a
+Last updated: v0.0.7a
 
 Classes:
     (Global)
-    RenderingManager('StateManager') -> None
+    RenderingManager(StateManager, Window) -> None
         calculate_scaled_size() -> tuple[int, int]
         calculate_scaled_position(tuple[int, int]) -> tuple[int, int]
+        calculate_virtual_position(self, position: tuple[int, int]) -> tuple[int, int]:
         clear() -> None
         render() -> None
         present() -> None
@@ -44,7 +45,6 @@ from engines.window import Window
 
 class RenderingManager:
     """Renders the currently active state."""
-
 
     def __init__(self, state_manager: StateManager, window: Window) -> None:
         self.state_manager = state_manager
@@ -86,6 +86,31 @@ class RenderingManager:
         return int(offset_x), int(offset_y)
 
 
+    def calculate_virtual_position(self, position: tuple[int, int]) -> tuple[int, int]:
+        """Convert a set of coords into a new set of coords that are affected by the game's virtual display surface."""
+
+        # Extract the mouse coords
+        mouse_x, mouse_y = position
+
+        # Calculate and extract the offset position coords
+        scaled_size = self.calculate_scaled_size()
+        scaled_position = self.calculate_scaled_position(scaled_size)
+        offset_x, offset_y = scaled_position
+
+        # Get the scale factor
+        scale_factor = scaled_size[0] / self.game_surface.get_width()
+
+        # Calculate the adjusted values
+        adjusted_x = mouse_x - offset_x
+        adjusted_y = mouse_y - offset_y
+
+        # Divide by the SF to get the final virtual values
+        final_x = adjusted_x / scale_factor
+        final_y = adjusted_y / scale_factor
+
+        return int(final_x), int(final_y)
+
+
     def clear(self) -> None:
         """Clears the previous frame.""" 
 
@@ -111,8 +136,14 @@ class RenderingManager:
         scaled_surface = pygame.transform.scale(self.game_surface, scaled_size)
         scaled_position = self.calculate_scaled_position(scaled_size)
 
+        # Find the scale factor 
+        scale_factor = scaled_size[0] / self.game_surface.get_width()  
+
         # Blit the window to make the correct dimension changes
         self.window.window.blit(scaled_surface, scaled_position)
+
+        # Render UI using the scale factor
+        self.state_manager.render_ui(self.window.window , scale_factor, scaled_position)
 
         # Displays the completed frame using pygame
         pygame.display.flip()
