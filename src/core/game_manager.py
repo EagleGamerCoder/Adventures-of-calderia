@@ -77,7 +77,7 @@ class GameManager:
         # Initialise the game window
         self.window = Window(self.game_config.window)
 
-        # Initialse the Input Manager
+        # Initialise the Input Manager
         self.input_manager = InputManager()
 
         # Initialise the State Manager

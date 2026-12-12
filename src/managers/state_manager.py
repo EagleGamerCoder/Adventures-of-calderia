@@ -44,8 +44,6 @@ from states.base_state import BaseState
 from states.state_id import StateID
 from managers.input_manager import InputManager
 
-from states.test_state import TestState
-from states.test_two_state import TestTwoState
 # States
 from states.main_menu_state import MainMenuState
 
@@ -62,8 +60,6 @@ class StateManager:
         self.pending_state: StateID | None = None
 
         self.state_registry: dict[StateID, type[BaseState]] = {
-            StateID.TEST: TestState,
-            StateID.TEST_TWO: TestTwoState,
             StateID.MAIN_MENU: MainMenuState,
         }
 
